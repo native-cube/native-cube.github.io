@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tool-page">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,7 +60,9 @@
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>YAML &amp; JSON Formatter and Validator | Native Cube</title>
-    <link rel="stylesheet" href="./styles.css?v=3" />
+    <script src="../assets/theme.js?v=2"></script>
+    <link rel="stylesheet" href="./styles.css?v=4" />
+    <link rel="stylesheet" href="../assets/theme.css?v=1" />
     <script src="./vendor/js-yaml.min.js?v=5.5.0" defer></script>
     <script src="./schema.js?v=1" defer></script>
     <script src="./app.js?v=2" defer></script>
@@ -125,6 +127,9 @@
           <span>Data formats</span>
           <strong>YAML &amp; JSON Formatter</strong>
         </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
         <a
           class="community-link"
           href="https://paypal.me/marcincube"

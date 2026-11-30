@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nc-page: #0e1019;
+  --nc-header: #131521;
+  --nc-panel: #171a28;
+  --nc-raised: #1e2233;
+  --nc-control: #141725;
+  --nc-inset: #111420;
+  --nc-border: #343950;
+  --nc-border-strong: #687397;
+  --nc-text: #f4f3fe;
+  --nc-muted: #b7bbd2;
+  --nc-quiet: #a0a7c1;
+  --nc-accent: #b4abff;
+  --nc-link: #cec8ff;
+  --nc-accent-soft: #242941;
+  --nc-accent-border: #6069a1;
+  --nc-action: #4d479f;
+  --nc-action-hover: #594fbb;
+  --nc-solid: #252a42;
+  --nc-success: #a5ead8;
+  --nc-success-soft: #1c3535;
+  --nc-success-border: #4f7f75;
+  --nc-success-solid: #246650;
+  --nc-warning: #ffd7ab;
+  --nc-warning-soft: #3b2c28;
+  --nc-warning-border: #8d6b49;
+  --nc-warning-solid: #805525;
+  --nc-danger: #ffbac7;
+  --nc-danger-soft: #3b2430;
+  --nc-danger-border: #8a5365;
+  --nc-danger-solid: #903d55;
+  --nc-violet: #dfc5ff;
+  --nc-violet-soft: #322743;
+  --nc-violet-border: #786195;
+  --nc-shadow: 0 16px 42px rgba(2, 3, 11, 0.36);
+  --nc-community: #efbf99;
+  --nc-community-highlight: #ffdec0;
+  color: var(--nc-text);
+  background-color: var(--nc-page);
+}
+
+.site-header .theme-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  color: var(--nc-link, #19479e);
+  background: var(--nc-panel, white);
+  border: 1px solid var(--nc-border-strong, #788eae);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.site-header .theme-toggle[hidden] {
+  display: none;
+}
+
+.site-header .theme-toggle:hover {
+  background: var(--nc-accent-soft, #e8f0ff);
+  border-color: var(--nc-accent, #2659c9);
+}
+
+.site-header .theme-toggle:focus-visible {
+  outline: 2px solid var(--nc-accent, #2659c9);
+  outline-offset: 3px;
+}
+
+.theme-icon::before {
+  content: "☾";
+  font: 700 23px/1 system-ui, sans-serif;
+}
+
+.theme-toggle[aria-pressed="true"] .theme-icon::before {
+  content: "☼";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .theme-toggle {
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+}
+
+:root[data-theme="dark"].tool-page body {
+  background:
+    radial-gradient(ellipse at 84% 0, rgba(115, 103, 187, 0.14), transparent 37rem),
+    var(--nc-page);
+}
+
+:root[data-theme="dark"] .site-header .community-link {
+  color: #352117;
+  background: linear-gradient(125deg, var(--nc-community-highlight), var(--nc-community));
+  border-color: var(--nc-community);
+  box-shadow: 0 5px 16px rgba(236, 165, 109, 0.16);
+}
+
+:root[data-theme="dark"] .site-header .community-link:hover {
+  background: var(--nc-community-highlight);
+}
+
+:root[data-theme="dark"] .community-note {
+  color: var(--nc-muted);
+  background: linear-gradient(105deg, #261f29, var(--nc-header) 70%);
+  border-color: var(--nc-border);
+  border-inline-start-color: var(--nc-community);
+  text-wrap: pretty;
+}
+
+:root[data-theme="dark"] .brand-logo path:nth-child(2) {
+  fill: #6776af;
+}
+
+:root[data-theme="dark"].tool-page :focus-visible {
+  outline-color: var(--nc-accent);
+}
+
+@media (max-width: 760px) {
+  .tool-page .site-header .product-lockup {
+    display: none;
+  }
+
+  .tool-page .site-header .header-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 530px) {
+  .tool-page .site-header {
+    gap: 10px;
+  }
+
+  .tool-page .site-header .brand {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .tool-page .site-header .brand-logo {
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+
+  .tool-page .site-header .brand-name {
+    font-size: 16px;
+  }
+
+  .tool-page .site-header .community-link {
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .tool-page .site-header .brand-tagline {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .tool-page .site-header .brand-copy {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-header .theme-toggle:focus-visible,
+  :root[data-theme="dark"].tool-page :focus-visible {
+    outline-color: Highlight;
+  }
+}

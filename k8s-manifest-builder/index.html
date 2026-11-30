@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tool-page">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,7 +60,9 @@
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Free Kubernetes Manifest Generator | Native Cube</title>
-    <link rel="stylesheet" href="./styles.css?v=9" />
+    <script src="../assets/theme.js?v=2"></script>
+    <link rel="stylesheet" href="./styles.css?v=10" />
+    <link rel="stylesheet" href="../assets/theme.css?v=1" />
     <script src="./app.js?v=8" defer></script>
     <script type="application/ld+json">
       [
@@ -125,6 +127,9 @@
           <span>Kubernetes</span>
           <strong>Manifest Builder</strong>
         </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
         <a
           class="community-link"
           href="https://paypal.me/marcincube"

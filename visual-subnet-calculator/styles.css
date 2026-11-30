@@ -1,21 +1,21 @@
 :root {
   color-scheme: light;
-  --brand-accent: #2563eb;
-  --ink: #14243b;
-  --muted: #637187;
-  --soft: #8995a7;
-  --paper: #f2f5f9;
-  --card: #fbfdff;
-  --card-strong: #ffffff;
-  --line: #d6dfeb;
-  --line-strong: #b7c5d8;
-  --blue: #2563eb;
-  --blue-dark: #174ea6;
-  --blue-soft: #e8f0ff;
-  --green: #16805a;
-  --green-soft: #e1f3ea;
-  --red: #b33d4a;
-  --shadow: 0 20px 56px rgba(23, 55, 94, 0.1);
+  --brand-accent: var(--nc-accent, #2563eb);
+  --ink: var(--nc-text, #14243b);
+  --muted: var(--nc-muted, #596981);
+  --soft: var(--nc-quiet, #8995a7);
+  --paper: var(--nc-page, #f2f5f9);
+  --card: var(--nc-panel, #fbfdff);
+  --card-strong: var(--nc-control, #ffffff);
+  --line: var(--nc-border, #d6dfeb);
+  --line-strong: var(--nc-border-strong, #b7c5d8);
+  --blue: var(--nc-accent, #2563eb);
+  --blue-dark: var(--nc-link, #174ea6);
+  --blue-soft: var(--nc-accent-soft, #e8f0ff);
+  --green: var(--nc-success, #16805a);
+  --green-soft: var(--nc-success-soft, #e1f3ea);
+  --red: var(--nc-danger, #b33d4a);
+  --shadow: var(--nc-shadow, 0 20px 56px rgba(23, 55, 94, 0.1));
   --subnet-blue: #2563eb;
   --subnet-green: #16805a;
   --subnet-violet: #7c5ce7;
@@ -39,7 +39,7 @@ body {
   background:
     radial-gradient(circle at 90% 5%, rgba(37, 99, 235, 0.13), transparent 31rem),
     radial-gradient(circle at 7% 10%, rgba(22, 128, 90, 0.09), transparent 26rem),
-    linear-gradient(180deg, #f9fbfe 0, var(--paper) 54rem);
+    linear-gradient(180deg, var(--nc-raised, #f9fbfe) 0, var(--paper) 54rem);
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -87,7 +87,7 @@ a:focus-visible {
   z-index: 20;
   padding: 10px 14px;
   color: white;
-  background: var(--blue);
+  background: var(--nc-action, var(--blue));
   border-radius: 8px;
   transform: translateY(-150%);
 }
@@ -225,7 +225,7 @@ main {
   margin-bottom: 0;
   padding: 12px 16px;
   color: var(--muted);
-  background: linear-gradient(90deg, rgba(232, 240, 255, 0.94), rgba(251, 253, 255, 0.86));
+  background: linear-gradient(90deg, var(--nc-accent-soft, rgba(232, 240, 255, 0.94)), var(--nc-panel, rgba(251, 253, 255, 0.86)));
   border: 1px solid var(--line);
   border-left: 4px solid var(--brand-accent);
   border-radius: 12px;
@@ -286,14 +286,15 @@ main {
 
 .calculator {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
 }
 
 .control-panel,
 .plan-panel {
-  background: rgba(251, 253, 255, 0.97);
+  background: var(--nc-panel, rgba(251, 253, 255, 0.97));
   border: 1px solid var(--line);
-  border-top: 2px solid #b9ceff;
+  border-top: 2px solid var(--nc-accent-border, #b9ceff);
   border-radius: 18px;
   box-shadow: var(--shadow);
 }
@@ -380,7 +381,7 @@ p {
 
 .field input:hover,
 .field select:hover {
-  border-color: #91a7c3;
+  border-color: var(--nc-border-strong, #91a7c3);
 }
 
 .field input:focus,
@@ -432,20 +433,20 @@ p {
   padding: 8px 12px;
   color: var(--blue);
   background: var(--blue-soft);
-  border: 1px solid #c6d8ff;
+  border: 1px solid var(--nc-accent-border, #c6d8ff);
   font-size: 12px;
 }
 
 .secondary-button:hover {
-  background: #dce8ff;
-  border-color: #a9c2f7;
+  background: var(--nc-accent-soft, #dce8ff);
+  border-color: var(--nc-accent-border, #a9c2f7);
 }
 
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin: 28px 0 34px;
-  background: #f5f8fc;
+  background: var(--nc-raised, #f5f8fc);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -504,7 +505,7 @@ p {
 .map-legend i {
   width: 8px;
   height: 8px;
-  background: var(--blue);
+  background: var(--nc-action, var(--blue));
   border-radius: 50%;
 }
 
@@ -515,7 +516,7 @@ p {
   margin: 17px 0 40px;
   padding: 4px;
   overflow: hidden;
-  background: #e7edf5;
+  background: var(--nc-inset, #e7edf5);
   border: 1px solid var(--line);
   border-radius: 13px;
 }
@@ -563,7 +564,16 @@ p {
   white-space: nowrap;
 }
 
+:root[data-theme="dark"] .map-segment span {
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  padding: 3px 6px;
+  background: rgba(8, 10, 18, 0.76);
+  border-radius: 4px;
+}
+
 .table-scroll {
+  position: relative;
   margin-top: 17px;
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -579,7 +589,7 @@ table {
 th {
   padding: 12px 14px;
   color: var(--muted);
-  background: #f4f7fb;
+  background: var(--nc-raised, #f4f7fb);
   border-bottom: 1px solid var(--line);
   font-size: 10px;
   letter-spacing: 0.08em;
@@ -589,7 +599,7 @@ th {
 
 td {
   padding: 13px 14px;
-  border-bottom: 1px solid #e5eaf1;
+  border-bottom: 1px solid var(--nc-border, #e5eaf1);
   font-size: 12px;
   vertical-align: middle;
 }
@@ -601,14 +611,14 @@ tbody tr:last-child td {
 tbody tr {
   --row-color: var(--subnet-blue);
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--row-color) 6%, white), transparent 180px),
-    white;
+    linear-gradient(90deg, color-mix(in srgb, var(--row-color) 6%, var(--nc-panel, white)), transparent 180px),
+    var(--nc-panel, white);
 }
 
 tbody tr:hover {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--row-color) 10%, white), transparent 240px),
-    #fbfdff;
+    linear-gradient(90deg, color-mix(in srgb, var(--row-color) 10%, var(--nc-panel, white)), transparent 240px),
+    var(--nc-panel, #fbfdff);
 }
 
 .subnet-cell {
@@ -638,7 +648,7 @@ tbody tr:hover {
 }
 
 .address-range {
-  color: #405169;
+  color: var(--nc-muted, #405169);
   white-space: nowrap;
 }
 
@@ -652,7 +662,7 @@ tbody tr:hover {
   width: 100%;
   min-width: 140px;
   padding: 8px 9px;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--nc-control, rgba(255, 255, 255, 0.8));
   border: 1px solid transparent;
   border-radius: 7px;
   font-size: 12px;
@@ -660,7 +670,7 @@ tbody tr:hover {
 
 .note-input:hover,
 .note-input:focus {
-  background: white;
+  background: var(--nc-control, white);
   border-color: var(--line-strong);
   outline: 0;
 }
@@ -678,20 +688,20 @@ tbody tr:hover {
   min-height: 32px;
   padding: 6px 9px;
   color: var(--ink);
-  background: white;
+  background: var(--nc-panel, white);
   border: 1px solid var(--line);
   font-size: 11px;
 }
 
 .icon-button:hover {
   color: var(--blue);
-  border-color: #abc3f5;
+  border-color: var(--nc-accent-border, #abc3f5);
 }
 
 .icon-button:disabled,
 .secondary-button:disabled {
   color: var(--soft);
-  background: #f2f4f7;
+  background: var(--nc-inset, #f2f4f7);
   border-color: var(--line);
   cursor: not-allowed;
   opacity: 0.7;
@@ -734,7 +744,7 @@ tbody tr:hover {
 
 .guide article {
   padding: 24px;
-  background: rgba(251, 253, 255, 0.76);
+  background: var(--nc-panel, rgba(251, 253, 255, 0.76));
   border: 1px solid var(--line);
   border-radius: 14px;
 }
@@ -799,7 +809,7 @@ code {
   padding: 7px 11px;
   color: var(--blue);
   background: var(--blue-soft);
-  border: 1px solid #c6d8ff;
+  border: 1px solid var(--nc-accent-border, #c6d8ff);
   border-radius: 999px;
   text-decoration: none;
   transition:
@@ -825,7 +835,7 @@ code {
 
 .site-footer .author-credit:hover {
   color: white;
-  background: var(--blue);
+  background: var(--nc-action, var(--blue));
   text-decoration: none;
   transform: translateY(-1px);
 }
@@ -842,7 +852,7 @@ code {
   max-width: min(360px, calc(100% - 48px));
   padding: 12px 16px;
   color: white;
-  background: var(--ink);
+  background: var(--nc-solid, var(--ink));
   border-radius: 9px;
   box-shadow: 0 16px 38px rgba(13, 32, 56, 0.28);
   font-size: 12px;
