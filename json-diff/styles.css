@@ -1,8 +1,8 @@
 /* Header, footer, editors and design tokens come from the formatter theme. */
 :root {
-  --green: #116b4c;
-  --control-line: #c6d8ff;
-  --control-hover: #d4e3ff;
+  --green: var(--nc-success, #116b4c);
+  --control-line: var(--nc-accent-border, #c6d8ff);
+  --control-hover: var(--nc-accent-soft, #d4e3ff);
   --value-divider: #34485f;
   --code-muted: #b7c7db;
   --code-added: #9ce9c0;
@@ -221,19 +221,19 @@
 .summary-item.added {
   color: var(--green);
   background: var(--green-soft);
-  border-color: #b8decd;
+  border-color: var(--nc-success-border, #b8decd);
 }
 
 .summary-item.removed {
   color: var(--red);
   background: var(--red-soft);
-  border-color: #e5b9bf;
+  border-color: var(--nc-danger-border, #e5b9bf);
 }
 
 .summary-item.changed {
   color: var(--blue-dark);
   background: var(--blue-soft);
-  border-color: #b9ceff;
+  border-color: var(--nc-accent-border, #b9ceff);
 }
 
 .result-toolbar {
@@ -343,7 +343,7 @@
   padding: 13px 18px 13px 15px;
   border-bottom: 1px solid var(--line);
   border-left: 3px solid var(--blue);
-  background: #f5f8fc;
+  background: var(--nc-raised, #f5f8fc);
 }
 
 .change-card.added .change-heading {

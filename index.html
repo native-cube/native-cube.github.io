@@ -70,6 +70,8 @@
         }
       }
     </script>
+    <script src="./assets/theme.js?v=2"></script>
+    <link rel="stylesheet" href="./assets/theme.css?v=1" />
     <style>
       :root {
         color-scheme: light;
@@ -259,34 +261,6 @@
         background: var(--action-hover);
       }
 
-      .theme-toggle {
-        display: grid;
-        width: 44px;
-        height: 44px;
-        flex: none;
-        place-items: center;
-        padding: 0;
-        color: var(--link);
-        background: var(--surface);
-        border: 1px solid var(--control-line);
-        border-radius: 50%;
-        cursor: pointer;
-      }
-
-      .theme-toggle:hover {
-        background: var(--tint);
-        border-color: var(--accent);
-      }
-
-      .theme-icon::before {
-        content: "☾";
-        font: 700 23px/1 system-ui, sans-serif;
-      }
-
-      .theme-toggle[aria-pressed="true"] .theme-icon::before {
-        content: "☼";
-      }
-
       .community-note {
         margin-block: 0 14px;
         padding: 12px 16px;
@@ -345,7 +319,7 @@
         grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
         align-items: center;
         gap: clamp(24px, 3.7vw, 50px);
-        padding: clamp(39px, 4.15vw, 60px) clamp(24px, 4vw, 56px);
+        padding: clamp(34px, 3.25vw, 48px) clamp(24px, 4vw, 56px);
       }
 
       h1,
@@ -450,7 +424,7 @@
         position: relative;
         isolation: isolate;
         min-width: 0;
-        padding: 40px 30px 0 0;
+        padding: 26px 30px 0 0;
       }
 
       .hero-cube {
@@ -975,19 +949,19 @@
         }
       }
     </style>
-    <style id="home-dark-palette" media="(prefers-color-scheme: dark)">
-      :root {
+    <style>
+      :root[data-theme="dark"] {
         color-scheme: dark;
-        --ink: #f4f3fe;
-        --muted: #b7bbd2;
-        --paper: #0e1019;
-        --header: #131521;
-        --surface: #171a28;
+        --ink: var(--nc-text);
+        --muted: var(--nc-muted);
+        --paper: var(--nc-page);
+        --header: var(--nc-header);
+        --surface: var(--nc-panel);
         --tint: #242541;
-        --line: #32364b;
-        --control-line: #71799d;
-        --accent: #b4abff;
-        --link: #cec8ff;
+        --line: var(--nc-border);
+        --control-line: var(--nc-border-strong);
+        --accent: var(--nc-accent);
+        --link: var(--nc-link);
         --action: #c4b7ff;
         --action-hover: #ded4ff;
         --on-action: #201739;
@@ -1006,35 +980,16 @@
         --infrastructure-ink: #dfc5ff;
         --infrastructure-tint: #3d2e51;
         --catalogue-tint: #2a223b;
-        --community-accent: #efbf99;
-        --community-highlight: #ffdec0;
       }
 
-      .site-nav .community-link {
-        color: #352117;
-        background: linear-gradient(125deg, var(--community-highlight), var(--community-accent));
-        border-color: var(--community-accent);
-        box-shadow: 0 5px 16px rgba(236, 165, 109, 0.16);
-      }
-
-      .site-nav .community-link:hover {
-        background: var(--community-highlight);
-      }
-
-      .community-note {
-        background: linear-gradient(105deg, #261f29, var(--header) 70%);
-        border-inline-start-color: var(--community-accent);
-        text-wrap: pretty;
-      }
-
-      .hero-band {
+      :root[data-theme="dark"] .hero-band {
         background:
           radial-gradient(ellipse at 85% 0%, rgba(118, 83, 220, 0.57), transparent 54%),
           radial-gradient(ellipse at 101% 92%, rgba(50, 182, 173, 0.27), transparent 55%),
           linear-gradient(123deg, #111220 10%, #181c39 64%, #132b35);
       }
 
-      .hero-band::before {
+      :root[data-theme="dark"] .hero-band::before {
         inset: 0;
         background-image:
           linear-gradient(rgba(179, 185, 255, 0.11) 1px, transparent 1px),
@@ -1043,27 +998,23 @@
         mask-image: radial-gradient(ellipse at 88% 43%, #000, transparent 73%);
       }
 
-      .hero-band::after {
+      :root[data-theme="dark"] .hero-band::after {
         background: linear-gradient(90deg, transparent 8%, #b8a0ff 57%, rgba(142, 225, 224, 0.4), transparent);
       }
 
-      .button-primary {
+      :root[data-theme="dark"] .button-primary {
         color: #171a38;
         background: linear-gradient(120deg, #d5caff, #aec9ff);
         border-color: #cdccff;
         box-shadow: 0 5px 22px rgba(164, 146, 255, 0.26);
       }
 
-      .button-primary:hover {
+      :root[data-theme="dark"] .button-primary:hover {
         background: #dfd5ff;
         border-color: #dfd5ff;
       }
 
-      .hero-showcase {
-        padding-block-start: 26px;
-      }
-
-      .hero-showcase::before {
+      :root[data-theme="dark"] .hero-showcase::before {
         position: absolute;
         z-index: -2;
         top: -14px;
@@ -1080,139 +1031,72 @@
         pointer-events: none;
       }
 
-      .hero-cube {
+      :root[data-theme="dark"] .hero-cube {
         top: -30px;
         transform: rotate(9deg);
         filter: drop-shadow(0 16px 22px rgba(5, 6, 19, 0.62));
       }
 
-      .cube-top {
+      :root[data-theme="dark"] .cube-top {
         background: linear-gradient(147deg, #e9ddff 4%, #a7a0f5 34%, #6159c4 74%);
       }
 
-      .cube-left {
+      :root[data-theme="dark"] .cube-left {
         background: linear-gradient(139deg, #6b60aa, #2a294f 58%, #3c316c);
       }
 
-      .cube-right {
+      :root[data-theme="dark"] .cube-right {
         background: linear-gradient(153deg, #c3fff1 8%, #67c9ca 44%, #2d6785 94%);
       }
 
-      .cube-mark {
+      :root[data-theme="dark"] .cube-mark {
         background: linear-gradient(128deg, #f5eaff, #c0b8ff);
       }
 
-      .manifest-preview {
+      :root[data-theme="dark"] .manifest-preview {
         background: linear-gradient(145deg, #212237, #151826 72%);
         border-color: #656388;
         box-shadow: 0 20px 42px rgba(4, 5, 13, 0.52), 0 0 0 4px rgba(188, 177, 255, 0.085);
       }
 
-      .preview-header {
+      :root[data-theme="dark"] .preview-header {
         border-color: #41405a;
       }
 
-      .preview-footer a {
+      :root[data-theme="dark"] .preview-footer a {
         background: #272b44;
         border-color: #41405a;
       }
 
-      .preview-footer a:hover {
+      :root[data-theme="dark"] .preview-footer a:hover {
         background: #343751;
       }
 
-      .filters input:checked + span {
+      :root[data-theme="dark"] .filters input:checked + span {
         color: var(--ink);
         background: #322b52;
         border-color: #9485e0;
       }
 
-      .tool {
+      :root[data-theme="dark"] .tool {
         background: linear-gradient(145deg, #1c1e2e, var(--surface) 70%);
         background:
           radial-gradient(ellipse at top left, color-mix(in srgb, var(--tool-tint) 60%, transparent), transparent 73%),
           linear-gradient(145deg, #1c1e2e, var(--surface) 70%);
       }
 
-      .tool:hover {
+      :root[data-theme="dark"] .tool:hover {
         border-color: var(--tool-color);
       }
 
-      .tool-icon {
+      :root[data-theme="dark"] .tool-icon {
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
 
-      .tool-entry--catalogue .tool {
+      :root[data-theme="dark"] .tool-entry--catalogue .tool {
         background: linear-gradient(115deg, var(--catalogue-tint), var(--surface) 72%);
       }
-
-      @media (min-width: 701px) {
-        .hero {
-          padding-block: clamp(34px, 3.25vw, 48px);
-        }
-      }
     </style>
-    <script>
-      (() => {
-        "use strict";
-
-        const storageKey = "native-cube-home-theme";
-        const systemTheme = matchMedia("(prefers-color-scheme: dark)");
-        const palette = document.querySelector("#home-dark-palette");
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        let button;
-
-        function readPreference() {
-          try {
-            const value = localStorage.getItem(storageKey);
-            if (value === "light" || value === "dark") return value;
-          } catch {
-            // Use the system theme when storage is unavailable.
-          }
-          return "";
-        }
-
-        let preference = readPreference();
-
-        function isDark() {
-          return preference ? preference === "dark" : systemTheme.matches;
-        }
-
-        function applyTheme() {
-          const dark = isDark();
-          palette.media = preference ? (dark ? "all" : "not all") : systemTheme.media;
-          themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--header").trim();
-          if (button) {
-            button.setAttribute("aria-pressed", String(dark));
-            button.title = dark ? "Switch to light mode" : "Switch to dark mode";
-          }
-        }
-
-        applyTheme();
-        systemTheme.addEventListener("change", applyTheme);
-        window.addEventListener("storage", (event) => {
-          if (event.key === storageKey || event.key === null) {
-            preference = readPreference();
-            applyTheme();
-          }
-        });
-
-        document.addEventListener("DOMContentLoaded", () => {
-          button = document.querySelector("#home-theme-toggle");
-          button.addEventListener("click", () => {
-            preference = isDark() ? "light" : "dark";
-            try {
-              localStorage.setItem(storageKey, preference);
-            } catch {
-              // The switch still works for this page when storage is blocked.
-            }
-            applyTheme();
-          });
-          applyTheme();
-          button.hidden = false;
-        }, { once: true });
-      })();
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#tools">Skip to tools</a>
@@ -1230,7 +1114,7 @@
           <a class="nav-tools" href="#tools">Tools</a>
           <a class="nav-modules" href="./terraform-modules/">Terraform modules</a>
           <a class="nav-github" href="https://github.com/native-cube">GitHub <span aria-hidden="true">↗</span></a>
-          <button class="theme-toggle" id="home-theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
             <span class="theme-icon" aria-hidden="true"></span>
           </button>
           <a

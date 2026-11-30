@@ -1,29 +1,34 @@
 :root {
   color-scheme: light;
-  --brand-accent: #2563eb;
-  --ink: #14243b;
-  --muted: #637187;
-  --muted-strong: #53647b;
-  --soft: #8995a7;
-  --paper: #f2f5f9;
-  --card: #fbfdff;
-  --card-strong: #ffffff;
-  --line: #d6dfeb;
-  --line-strong: #b7c5d8;
-  --green: #2563eb;
-  --green-dark: #174ea6;
-  --mint: #e8f0ff;
-  --mint-strong: #c6d8ff;
+  --brand-accent: var(--nc-accent, #2563eb);
+  --ink: var(--nc-text, #14243b);
+  --muted: var(--nc-muted, #637187);
+  --muted-strong: var(--nc-muted, #53647b);
+  --soft: var(--nc-quiet, #8995a7);
+  --paper: var(--nc-page, #f2f5f9);
+  --card: var(--nc-panel, #fbfdff);
+  --card-strong: var(--nc-control, #ffffff);
+  --line: var(--nc-border, #d6dfeb);
+  --line-strong: var(--nc-border-strong, #b7c5d8);
+  --green: var(--nc-accent, #2563eb);
+  --green-dark: var(--nc-link, #174ea6);
+  --mint: var(--nc-accent-soft, #e8f0ff);
+  --mint-strong: var(--nc-accent-border, #c6d8ff);
   --navy: #0d2038;
-  --success: #16805a;
-  --success-soft: #e1f3ea;
-  --red: #b33d4a;
-  --red-soft: #fbeaec;
-  --orange: #a75a16;
-  --orange-soft: #fff1df;
+  --success: var(--nc-success, #16805a);
+  --success-soft: var(--nc-success-soft, #e1f3ea);
+  --red: var(--nc-danger, #b33d4a);
+  --red-soft: var(--nc-danger-soft, #fbeaec);
+  --orange: var(--nc-warning, #a75a16);
+  --orange-soft: var(--nc-warning-soft, #fff1df);
   --yellow: #8a6a0a;
   --yellow-soft: #fff8d9;
-  --shadow: 0 20px 56px rgba(23, 55, 94, 0.1);
+  --shadow: var(--nc-shadow, 0 20px 56px rgba(23, 55, 94, 0.1));
+}
+
+:root[data-theme="dark"] {
+  --yellow: #f4e4a1;
+  --yellow-soft: #363222;
 }
 
 * {
@@ -41,7 +46,7 @@ body {
   background:
     radial-gradient(circle at 90% 5%, rgba(37, 99, 235, 0.13), transparent 31rem),
     radial-gradient(circle at 7% 10%, rgba(22, 128, 90, 0.09), transparent 26rem),
-    linear-gradient(180deg, #f9fbfe 0, var(--paper) 54rem);
+    linear-gradient(180deg, var(--nc-raised, #f9fbfe) 0, var(--paper) 54rem);
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -95,7 +100,7 @@ label:focus-within {
   z-index: 30;
   padding: 10px 14px;
   color: white;
-  background: var(--green);
+  background: var(--nc-action, var(--green));
   border-radius: 8px;
   transform: translateY(-150%);
 }
@@ -215,7 +220,7 @@ main {
   margin-bottom: 0;
   padding: 12px 16px;
   color: var(--muted);
-  background: linear-gradient(90deg, rgba(232, 240, 255, 0.94), rgba(251, 253, 255, 0.86));
+  background: linear-gradient(90deg, var(--nc-accent-soft, rgba(232, 240, 255, 0.94)), var(--nc-panel, rgba(251, 253, 255, 0.86)));
   border: 1px solid var(--line);
   border-left: 4px solid var(--brand-accent);
   border-radius: 12px;
@@ -273,7 +278,7 @@ main {
   gap: 15px;
   margin-bottom: 22px;
   padding: 15px 18px;
-  background: rgba(251, 253, 255, 0.88);
+  background: var(--nc-panel, rgba(251, 253, 255, 0.88));
   border: 1px solid var(--line);
   border-radius: 14px;
 }
@@ -321,9 +326,9 @@ main {
 .insight-panel,
 .results-shell,
 .guidance-section {
-  background: rgba(251, 253, 255, 0.97);
+  background: var(--nc-panel, rgba(251, 253, 255, 0.97));
   border: 1px solid var(--line);
-  border-top: 2px solid #b9ceff;
+  border-top: 2px solid var(--nc-accent-border, #b9ceff);
   border-radius: 18px;
   box-shadow: var(--shadow);
 }
@@ -360,14 +365,14 @@ main {
   padding: 16px;
   text-align: center;
   background: var(--mint);
-  border: 1px dashed #95b7ff;
+  border: 1px dashed var(--nc-accent-border, #95b7ff);
   border-radius: 13px;
   transition: background 150ms ease, border-color 150ms ease;
 }
 
 .drop-zone.is-dragging,
 .drop-zone:hover {
-  background: #dce9ff;
+  background: var(--nc-accent-soft, #dce9ff);
   border-color: var(--green);
 }
 
@@ -398,7 +403,7 @@ main {
 textarea,
 input,
 select {
-  background: white;
+  background: var(--nc-control, white);
   border: 1px solid var(--line-strong);
   border-radius: 9px;
 }
@@ -410,7 +415,7 @@ select {
   padding: 16px;
   margin-top: 13px;
   resize: vertical;
-  color: #1c2d46;
+  color: var(--nc-text, #1c2d46);
   font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   tab-size: 2;
 }
@@ -472,7 +477,7 @@ select {
 
 .primary-button {
   color: white;
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  background: linear-gradient(135deg, var(--nc-action, var(--green)), var(--nc-action-hover, var(--green-dark)));
   border: 1px solid var(--green-dark);
   box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
 }
@@ -504,7 +509,7 @@ select {
 .analysis-state.is-ready {
   color: var(--success);
   background: var(--success-soft);
-  border-color: #b7ddcb;
+  border-color: var(--nc-success-border, #b7ddcb);
 }
 
 .empty-state {
@@ -551,22 +556,22 @@ select {
   gap: 16px;
   margin-top: 28px;
   padding: 19px 20px;
-  color: var(--success-strong, #126b4c);
+  color: var(--success-strong, var(--nc-success, #126b4c));
   background: var(--success-soft);
-  border: 1px solid #b7ddcb;
+  border: 1px solid var(--nc-success-border, #b7ddcb);
   border-radius: 13px;
 }
 
 .posture-banner.is-review {
   color: var(--orange);
   background: var(--orange-soft);
-  border-color: #edcda8;
+  border-color: var(--nc-warning-border, #edcda8);
 }
 
 .posture-banner.is-critical {
   color: var(--red);
   background: var(--red-soft);
-  border-color: #ecc4ca;
+  border-color: var(--nc-danger-border, #ecc4ca);
 }
 
 .posture-icon {
@@ -575,17 +580,17 @@ select {
   height: 42px;
   place-items: center;
   color: white;
-  background: var(--success);
+  background: var(--nc-success-solid, var(--success));
   border-radius: 10px;
   font-weight: 900;
 }
 
 .posture-banner.is-review .posture-icon {
-  background: var(--orange);
+  background: var(--nc-warning-solid, var(--orange));
 }
 
 .posture-banner.is-critical .posture-icon {
-  background: var(--red);
+  background: var(--nc-danger-solid, var(--red));
 }
 
 .posture-label,
@@ -628,7 +633,7 @@ select {
   min-height: 122px;
   flex-direction: column;
   padding: 18px;
-  background: linear-gradient(145deg, white, #f6f9fd);
+  background: linear-gradient(145deg, var(--nc-panel, white), var(--nc-raised, #f6f9fd));
   border: 1px solid var(--line);
   border-radius: 13px;
 }
@@ -653,8 +658,8 @@ select {
 }
 
 .exposure-grid article.has-risk {
-  background: linear-gradient(145deg, white, var(--red-soft));
-  border-color: #ecc4ca;
+  background: linear-gradient(145deg, var(--nc-panel, white), var(--red-soft));
+  border-color: var(--nc-danger-border, #ecc4ca);
 }
 
 .exposure-grid article.has-risk strong {
@@ -672,7 +677,7 @@ select {
 .priority-review {
   min-width: 0;
   padding: 18px;
-  background: white;
+  background: var(--nc-panel, white);
   border: 1px solid var(--line);
   border-radius: 13px;
 }
@@ -733,7 +738,7 @@ select {
 .composition-track {
   height: 8px;
   overflow: hidden;
-  background: #e9eef5;
+  background: var(--nc-inset, #e9eef5);
   border-radius: 999px;
 }
 
@@ -741,7 +746,7 @@ select {
   display: block;
   height: 100%;
   min-width: 2px;
-  background: var(--green);
+  background: var(--nc-action, var(--green));
   border-radius: inherit;
 }
 
@@ -750,11 +755,11 @@ select {
 }
 
 .composition-row.is-sensitive .composition-track i {
-  background: var(--orange);
+  background: var(--nc-warning-solid, var(--orange));
 }
 
 .composition-row.is-cluster .composition-track i {
-  background: var(--red);
+  background: var(--nc-danger-solid, var(--red));
 }
 
 .top-subjects {
@@ -862,7 +867,7 @@ select {
   grid-column: 1 / -1;
   margin: 0;
   padding: 14px;
-  color: var(--success-strong, #126b4c);
+  color: var(--success-strong, var(--nc-success, #126b4c));
   background: var(--success-soft);
   border-radius: 8px;
   font-size: 12px;
@@ -968,7 +973,7 @@ select {
 }
 
 .tab-button.is-active::after {
-  background: var(--green);
+  background: var(--nc-action, var(--green));
 }
 
 .tab-count {
@@ -1059,7 +1064,7 @@ select {
 
 .access-path {
   padding: 16px 18px;
-  background: white;
+  background: var(--nc-panel, white);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -1183,7 +1188,7 @@ select {
   flex: 0 0 auto;
   place-items: center;
   color: white;
-  background: var(--muted);
+  background: var(--nc-solid, var(--muted));
   border-radius: 50%;
   font-weight: 900;
 }
@@ -1204,22 +1209,22 @@ select {
 
 .query-result.is-allowed {
   background: var(--success-soft);
-  border-color: #add8c3;
+  border-color: var(--nc-success-border, #add8c3);
   border-left-color: var(--success);
 }
 
 .query-result.is-allowed .query-result-icon {
-  background: var(--success);
+  background: var(--nc-success-solid, var(--success));
 }
 
 .query-result.is-denied {
   background: var(--red-soft);
-  border-color: #ecc4ca;
+  border-color: var(--nc-danger-border, #ecc4ca);
   border-left-color: var(--red);
 }
 
 .query-result.is-denied .query-result-icon {
-  background: var(--red);
+  background: var(--nc-danger-solid, var(--red));
 }
 
 .query-evidence {
@@ -1233,7 +1238,7 @@ select {
 .generator-card {
   margin-top: 17px;
   padding: 20px;
-  background: #f8fbff;
+  background: var(--nc-raised, #f8fbff);
   border: 1px solid var(--line);
   border-radius: 13px;
 }
@@ -1326,7 +1331,7 @@ td code {
   padding: 11px 13px;
   color: var(--muted-strong);
   background: var(--yellow-soft);
-  border-left: 3px solid #d8b943;
+  border-left: 3px solid var(--nc-warning-border, #d8b943);
   border-radius: 8px;
   font-size: 12px;
   line-height: 1.6;
@@ -1342,7 +1347,7 @@ td code {
   grid-template-columns: auto 1fr;
   gap: 14px;
   padding: 16px;
-  background: white;
+  background: var(--nc-panel, white);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -1452,7 +1457,7 @@ td code {
 
 .diff-summary article {
   padding: 14px;
-  background: white;
+  background: var(--nc-panel, white);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -1493,7 +1498,7 @@ td code {
 .diff-list li {
   padding: 10px;
   overflow-wrap: anywhere;
-  background: white;
+  background: var(--nc-panel, white);
   border-left: 3px solid var(--line-strong);
   border-radius: 7px;
   font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -1642,7 +1647,7 @@ td code {
 .noscript-message {
   padding: 16px;
   color: white;
-  background: var(--red);
+  background: var(--nc-danger-solid, var(--red));
   text-align: center;
 }
 

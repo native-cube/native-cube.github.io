@@ -292,22 +292,33 @@ sh scripts/render-social-card.sh \
   assets/social/kubernetes-rbac-explorer.png
 ```
 
-## To preview locally
+## Preview locally
+
+From the parent `github` workspace folder, serve the site directory:
 
 ```sh
-python3 -m http.server 8080
+python3 -m http.server 8080 --bind 127.0.0.1 --directory native-cube.github.io
 ```
 
-- `http://localhost:8080/k8s-manifest-builder/`
-- `http://localhost:8080/helm-chart-builder/`
-- `http://localhost:8080/argocd-applicationset-studio/`
-- `http://localhost:8080/kubernetes-rbac-explorer/`
-- `http://localhost:8080/visual-subnet-calculator/`
-- `http://localhost:8080/yaml-formatter/`
-- `http://localhost:8080/json-diff/`
-- `http://localhost:8080/crontab/`
-- `http://localhost:8080/timestamp-converter/`
-- `http://localhost:8080/terraform-modules/`
+From inside `native-cube.github.io`, run:
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8080/` while the server is running. If port 8080 is
+already in use, substitute another port, such as 8081, in the command and URL.
+
+- `http://127.0.0.1:8080/k8s-manifest-builder/`
+- `http://127.0.0.1:8080/helm-chart-builder/`
+- `http://127.0.0.1:8080/argocd-applicationset-studio/`
+- `http://127.0.0.1:8080/kubernetes-rbac-explorer/`
+- `http://127.0.0.1:8080/visual-subnet-calculator/`
+- `http://127.0.0.1:8080/yaml-formatter/`
+- `http://127.0.0.1:8080/json-diff/`
+- `http://127.0.0.1:8080/crontab/`
+- `http://127.0.0.1:8080/timestamp-converter/`
+- `http://127.0.0.1:8080/terraform-modules/`
 
 ## Quality and search checks
 

@@ -1,27 +1,27 @@
 :root {
   color-scheme: light;
-  --brand-accent: #2563eb;
-  --ink: #14243b;
-  --muted: #637187;
-  --soft: #8995a7;
-  --paper: #f2f5f9;
-  --card: #fbfdff;
-  --card-strong: #ffffff;
-  --line: #d6dfeb;
-  --line-strong: #b7c5d8;
-  --blue: #2563eb;
-  --blue-dark: #174ea6;
-  --blue-soft: #e8f0ff;
-  --green: #116c4b;
-  --green-soft: #e1f3ea;
-  --red: #b33d4a;
-  --red-soft: #fbeaec;
-  --amber: #b56a08;
-  --amber-soft: #fff4dc;
+  --brand-accent: var(--nc-accent, #2563eb);
+  --ink: var(--nc-text, #14243b);
+  --muted: var(--nc-muted, #637187);
+  --soft: var(--nc-quiet, #8995a7);
+  --paper: var(--nc-page, #f2f5f9);
+  --card: var(--nc-panel, #fbfdff);
+  --card-strong: var(--nc-control, #ffffff);
+  --line: var(--nc-border, #d6dfeb);
+  --line-strong: var(--nc-border-strong, #b7c5d8);
+  --blue: var(--nc-accent, #2563eb);
+  --blue-dark: var(--nc-link, #174ea6);
+  --blue-soft: var(--nc-accent-soft, #e8f0ff);
+  --green: var(--nc-success, #116c4b);
+  --green-soft: var(--nc-success-soft, #e1f3ea);
+  --red: var(--nc-danger, #b33d4a);
+  --red-soft: var(--nc-danger-soft, #fbeaec);
+  --amber: var(--nc-warning, #b56a08);
+  --amber-soft: var(--nc-warning-soft, #fff4dc);
   --editor: #0d2038;
   --editor-line: #21374f;
   --editor-ink: #e8eef7;
-  --shadow: 0 20px 56px rgba(23, 55, 94, 0.1);
+  --shadow: var(--nc-shadow, 0 20px 56px rgba(23, 55, 94, 0.1));
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23637187' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
@@ -40,7 +40,7 @@ body {
   background:
     radial-gradient(circle at 90% 5%, rgba(37, 99, 235, 0.13), transparent 31rem),
     radial-gradient(circle at 7% 10%, rgba(22, 128, 90, 0.09), transparent 26rem),
-    linear-gradient(180deg, #f9fbfe 0, var(--paper) 54rem);
+    linear-gradient(180deg, var(--nc-raised, #f9fbfe) 0, var(--paper) 54rem);
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -95,7 +95,7 @@ button:disabled {
   z-index: 20;
   padding: 10px 14px;
   color: white;
-  background: var(--blue);
+  background: var(--nc-action, var(--blue));
   border-radius: 8px;
   transform: translateY(-150%);
 }
@@ -234,7 +234,7 @@ main {
   margin-bottom: 0;
   padding: 12px 16px;
   color: var(--muted);
-  background: linear-gradient(90deg, rgba(232, 240, 255, 0.94), rgba(251, 253, 255, 0.86));
+  background: linear-gradient(90deg, var(--nc-accent-soft, rgba(232, 240, 255, 0.94)), var(--nc-panel, rgba(251, 253, 255, 0.86)));
   border: 1px solid var(--line);
   border-left: 4px solid var(--brand-accent);
   border-radius: 12px;
@@ -329,9 +329,9 @@ main {
 
 .tool-shell {
   padding: 30px;
-  background: rgba(251, 253, 255, 0.97);
+  background: var(--nc-panel, rgba(251, 253, 255, 0.97));
   border: 1px solid var(--line);
-  border-top: 2px solid #b9ceff;
+  border-top: 2px solid var(--nc-accent-border, #b9ceff);
   border-radius: 18px;
   box-shadow: var(--shadow);
 }
@@ -361,7 +361,7 @@ main {
   padding: 8px 11px;
   color: var(--green);
   background: var(--green-soft);
-  border: 1px solid #bfe2d2;
+  border: 1px solid var(--nc-success-border, #bfe2d2);
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
@@ -418,7 +418,7 @@ main {
   max-width: min(360px, calc(100% - 44px));
   padding: 12px 16px;
   color: white;
-  background: var(--ink);
+  background: var(--nc-solid, var(--ink));
   border-radius: 10px;
   box-shadow: 0 14px 40px rgba(13, 32, 56, 0.24);
   font-size: 12px;
@@ -621,12 +621,12 @@ input[aria-invalid="true"] {
 
 .primary-button {
   color: white;
-  background: var(--blue);
+  background: var(--nc-action, var(--blue));
   border-color: var(--blue);
 }
 
 .primary-button:hover:not(:disabled) {
-  background: var(--blue-dark);
+  background: var(--nc-action-hover, var(--blue-dark));
 }
 
 .quiet-button {
@@ -740,7 +740,7 @@ summary:focus-visible {
 
 .builder {
   padding: 18px;
-  background: #f5f8fc;
+  background: var(--nc-raised, #f5f8fc);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -802,7 +802,7 @@ summary:focus-visible {
   padding: 14px 18px;
   color: var(--green);
   background: var(--green-soft);
-  border: 1px solid #bfe2d2;
+  border: 1px solid var(--nc-success-border, #bfe2d2);
   border-radius: 10px;
   font-size: 12px;
 }
@@ -816,19 +816,19 @@ summary:focus-visible {
 .validation-panel.is-error {
   color: var(--red);
   background: var(--red-soft);
-  border-color: #ecc1c8;
+  border-color: var(--nc-danger-border, #ecc1c8);
 }
 
 .validation-panel.is-warning {
-  color: #855006;
+  color: var(--nc-warning, #855006);
   background: var(--amber-soft);
-  border-color: #e8d2a9;
+  border-color: var(--nc-warning-border, #e8d2a9);
 }
 
 .explanation {
   margin: 28px 0;
   padding: 24px;
-  background: linear-gradient(110deg, var(--blue-soft), #f6f9ff);
+  background: linear-gradient(110deg, var(--blue-soft), var(--nc-raised, #f6f9ff));
   border: 1px solid #ceddf9;
   border-radius: 12px;
 }
@@ -970,14 +970,14 @@ td {
 
 th {
   color: var(--muted);
-  background: #f5f8fc;
+  background: var(--nc-raised, #f5f8fc);
   font-size: 10px;
   font-weight: 650;
   white-space: normal;
 }
 
 tbody tr:first-child {
-  background: #f0f8f4;
+  background: var(--nc-success-soft, #f0f8f4);
 }
 
 td:first-child,
@@ -1100,7 +1100,7 @@ td small {
 .reference-card {
   min-width: 0;
   padding: 24px;
-  background: rgba(251, 253, 255, 0.85);
+  background: var(--nc-panel, rgba(251, 253, 255, 0.85));
   border: 1px solid var(--line);
   border-radius: 12px;
 }

@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --ink: #182230;
-  --muted: #667085;
-  --soft: #98a2b3;
-  --paper: #f7f8fa;
-  --card: #ffffff;
-  --line: #e4e7ec;
-  --line-strong: #d0d5dd;
-  --blue: #2563eb;
-  --green: #16805a;
-  --purple: #7b42bc;
-  --purple-dark: #66339f;
-  --purple-soft: #f3ecfa;
-  --shadow: 0 10px 30px rgba(16, 24, 40, 0.055);
+  --ink: var(--nc-text, #182230);
+  --muted: var(--nc-muted, #667085);
+  --soft: var(--nc-quiet, #667085);
+  --paper: var(--nc-page, #f7f8fa);
+  --card: var(--nc-panel, #ffffff);
+  --line: var(--nc-border, #e4e7ec);
+  --line-strong: var(--nc-border-strong, #d0d5dd);
+  --blue: var(--nc-accent, #2563eb);
+  --green: var(--nc-success, #16805a);
+  --purple: var(--nc-violet, #7b42bc);
+  --purple-dark: var(--nc-violet, #66339f);
+  --purple-soft: var(--nc-violet-soft, #f3ecfa);
+  --shadow: var(--nc-shadow, 0 10px 30px rgba(16, 24, 40, 0.055));
 }
 
 * {
@@ -77,7 +77,7 @@ summary:focus-visible {
   z-index: 20;
   padding: 10px 14px;
   color: white;
-  background: var(--purple);
+  background: var(--nc-action, var(--purple));
   border-radius: 8px;
   transform: translateY(-150%);
 }
@@ -220,7 +220,7 @@ main {
   margin-bottom: 0;
   padding: 12px 16px;
   color: var(--muted);
-  background: linear-gradient(90deg, rgba(232, 240, 255, 0.94), rgba(251, 253, 255, 0.86));
+  background: linear-gradient(90deg, var(--nc-accent-soft, rgba(232, 240, 255, 0.94)), var(--nc-panel, rgba(251, 253, 255, 0.86)));
   border: 1px solid var(--line);
   border-left: 4px solid var(--purple);
   border-radius: 12px;
@@ -407,8 +407,8 @@ h1 em {
 }
 
 .search-field input:focus {
-  background: white;
-  border-color: #b897da;
+  background: var(--nc-control, white);
+  border-color: var(--nc-violet-border, #b897da);
   outline: none;
 }
 
@@ -499,8 +499,8 @@ h1 em {
 }
 
 .module-card--eks {
-  --module-accent: #2563eb;
-  --module-soft: #edf3ff;
+  --module-accent: var(--nc-accent, #2563eb);
+  --module-soft: var(--nc-accent-soft, #edf3ff);
 }
 
 .module-card--auto {
@@ -509,28 +509,28 @@ h1 em {
 }
 
 .module-card--nodes {
-  --module-accent: #4e67c6;
-  --module-soft: #eef0fb;
+  --module-accent: var(--nc-accent, #4e67c6);
+  --module-soft: var(--nc-accent-soft, #eef0fb);
 }
 
 .module-card--fargate {
-  --module-accent: #486f9f;
-  --module-soft: #edf2f7;
+  --module-accent: var(--nc-accent, #486f9f);
+  --module-soft: var(--nc-accent-soft, #edf2f7);
 }
 
 .module-card--kms {
-  --module-accent: #a36124;
-  --module-soft: #fff4e8;
+  --module-accent: var(--nc-warning, #a36124);
+  --module-soft: var(--nc-warning-soft, #fff4e8);
 }
 
 .module-card--network {
-  --module-accent: #0787a5;
-  --module-soft: #eaf6f8;
+  --module-accent: var(--nc-success, #06748d);
+  --module-soft: var(--nc-success-soft, #eaf6f8);
 }
 
 .module-card--storage {
-  --module-accent: #a36124;
-  --module-soft: #fff4e8;
+  --module-accent: var(--nc-warning, #a36124);
+  --module-soft: var(--nc-warning-soft, #fff4e8);
 }
 
 .card-topline {
@@ -587,7 +587,7 @@ h1 em {
 }
 
 .status-badge--warning {
-  color: #a36124;
+  color: var(--nc-warning, #a36124);
 }
 
 .module-card h3 {
@@ -666,7 +666,7 @@ h1 em {
 .source-address code {
   min-width: 0;
   overflow: hidden;
-  color: #344054;
+  color: var(--nc-muted, #344054);
   font: 650 10px/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -680,7 +680,7 @@ h1 em {
   gap: 5px;
   padding: 5px 8px;
   color: var(--module-accent);
-  background: white;
+  background: var(--nc-panel, white);
   border: 1px solid var(--line-strong);
   border-radius: 7px;
   cursor: pointer;
